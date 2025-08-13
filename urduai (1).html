@@ -1,0 +1,44 @@
+<!-- ✅ ADD EXPENSE - ghar ka hisab form -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Expense - Ghar Ka Hisab</title>
+  <script>
+    async function submitExpense(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = {
+        name: form.name.value,
+        item: form.item.value,
+        amount: form.amount.value,
+        notes: form.notes.value,
+      };
+      const url = "YOUR_APPS_SCRIPT_WEBAPP_URL"; // 🔗 replace this later
+      const res = await fetch(url, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.ok) {
+        alert("خرچ کامیابی سے شامل ہو گیا ✅");
+        form.reset();
+      } else {
+        alert("کچھ غلط ہو گیا، دوبارہ کوشش کریں ❌");
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 min-h-screen flex items-center justify-center">
+  <form onsubmit="submitExpense(event)" class="bg-white p-6 rounded-xl shadow-xl w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-4 text-center">📝 خرچ درج کریں</h1>
+    <input name="name" placeholder="نام" required class="w-full p-2 border rounded mb-3" />
+    <input name="item" placeholder="چیز کا نام" required class="w-full p-2 border rounded mb-3" />
+    <input name="amount" type="number" placeholder="رقم (Rs)" required class="w-full p-2 border rounded mb-3" />
+    <textarea name="notes" placeholder="نوٹس (اختیاری)" class="w-full p-2 border rounded mb-4"></textarea>
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded w-full">✅ شامل کریں</button>
+  </form>
+</body>
+</html>
